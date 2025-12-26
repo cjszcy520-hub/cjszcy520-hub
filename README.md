@@ -1,20 +1,31 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
 
-# Run and deploy your AI Studio app
+# 2026年微光医疗年会投票与报名系统
 
-This contains everything you need to run your app locally.
+这是一个专为“微光医疗”设计的年会方案投票及员工报名系统。
 
-View your app in AI Studio: https://ai.studio/apps/drive/10ImetpWy45lftohA9VOyRJ5hxPGNgDom
+## 🚀 部署到 GitHub Pages (必读)
 
-## Run Locally
+由于本项目使用了 React 和 TypeScript，浏览器无法直接运行源码。**你不能直接上传所有文件就完事了**，需要按照以下步骤操作：
 
-**Prerequisites:**  Node.js
+### 推荐方案：使用 Vercel (最简单，全自动)
+1. 访问 [Vercel](https://vercel.com/)。
+2. 关联你的 GitHub 仓库。
+3. Vercel 会自动识别并运行 `npm run build`，你只需要点 "Deploy" 即可。
 
+### 手动部署到 GitHub Pages
+如果你坚持要用 GitHub Pages，请在本地电脑操作：
+1. **安装环境**：确保你电脑安装了 [Node.js](https://nodejs.org/)。
+2. **下载代码**：在文件夹里打开终端，运行 `npm install`。
+3. **打包构建**：运行 `npm run build`。
+4. **上传结果**：你会看到一个生成的 `dist` 文件夹。
+5. **发布**：将 `dist` 文件夹里的**所有内容**（不是文件夹本身）上传到你的 GitHub 仓库。
+6. **开启设置**：在仓库的 `Settings` -> `Pages` 中，将来源设为 `main` 分支（或你上传的分支），点击保存。
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## 🛠️ 管理员操作
+- **后台地址**：点击网页右上角的“管理员”图标。
+- **默认账号**：`admin`
+- **默认密码**：`admin123`
+
+## ⚠️ 常见问题
+- **页面空白**：请检查是否直接上传了 `.tsx` 文件。浏览器只认识打包后的 `.js` 文件。
+- **资源 404**：本更新已修复此问题，请确保 `vite.config.ts` 中的 `base: './'` 已生效。
